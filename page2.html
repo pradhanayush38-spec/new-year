@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year My Love</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(#ffe6f2, #ffd1e8);
+    font-family: 'Segoe UI', sans-serif;
+    color: #cc0052;
+    text-align: center;
+}
+
+.love-box {
+    position: relative;
+    z-index: 10;
+    padding-top: 15vh;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 60px);
+}
+
+p {
+    font-size: clamp(18px, 4vw, 26px);
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="love-box">
+    <h1>🎆 Happy New Year 2026 🎆</h1>
+    <p>My Ashule ❤️</p>
+    <p>May this year be as beautiful as your smile</p>
+    <p>And as magical as our love ✨</p>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+let fireworks = [];
+
+function Firework(x, y) {
+    this.particles = [];
+    for (let i = 0; i < 60; i++) {
+        this.particles.push({
+            x: x,
+            y: y,
+            vx: Math.random() * 4 - 2,
+            vy: Math.random() * 4 - 2,
+            life: 80
+        });
+    }
+}
+
+function animate() {
+    requestAnimationFrame(animate);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    fireworks.forEach((fw, index) => {
+        fw.particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life--;
+            ctx.fillStyle = "hsl(" + Math.random() * 360 + ", 100%, 65%)";
+            ctx.fillRect(p.x, p.y, 3, 3);
+        });
+
+        fw.particles = fw.particles.filter(p => p.life > 0);
+        if (!fw.particles.length) fireworks.splice(index, 1);
+    });
+}
+
+function launch(x, y) {
+    fireworks.push(new Firework(x, y));
+}
+
+canvas.addEventListener("click", e => launch(e.clientX, e.clientY));
+canvas.addEventListener("touchstart", e => {
+    let t = e.touches[0];
+    launch(t.clientX, t.clientY);
+});
+
+setInterval(() => {
+    launch(Math.random() * canvas.width, Math.random() * canvas.height * 0.6);
+}, 900);
+
+animate();
+</script>
+
+</body>
+</html>
